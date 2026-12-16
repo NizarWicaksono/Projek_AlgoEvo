@@ -131,10 +131,10 @@ def build_route_figure(
     )
 
     title_text = (
-        f"{ds['name']} ({ds['edge_weight_type']}) | {algo_name} — Jarak Terbaik: {algo_res['best_distance']:.2f} "
+        f"{ds['name']}| {algo_name} — Jarak Terbaik: {algo_res['best_distance']:.2f} "
         f"(Optimal: {ds['known_opt']:.0f})"
         if algo_res is not None
-        else f"Peta Koordinat {ds['name']} ({n_cities} Titik | {ds['edge_weight_type']}) — Klik Titik untuk Pilih Depot"
+        else f"Peta Koordinat {ds['name']} ({n_cities} Titik) — Klik Titik untuk Pilih Depot"
     )
 
     fig.update_layout(
@@ -443,8 +443,8 @@ with st.sidebar:
         "Dataset TSPLIB",
         options=list(BENCHMARKS.keys()),
         format_func=lambda k: (
-            f"{k} ({int(BENCHMARKS[k]['n_cities'])} titik | "
-            f"{BENCHMARKS[k]['edge_weight_type']} | Opt: {BENCHMARKS[k]['known_opt']:.0f})"
+            f"{k} ({int(BENCHMARKS[k]['n_cities'])} titik"
+            f" | Optimal: {BENCHMARKS[k]['known_opt']:.0f})"
         ),
     )
     ds = get_dataset(ds_name)
@@ -533,7 +533,7 @@ depot_idx = st.session_state["depot_idx"]
 
 if results is None:
     st.info(
-        f"Dataset **{ds['name']}** dimuat ({ds['n_cities']} titik | tipe **{ds['edge_weight_type']}** | "
+        f"Dataset **{ds['name']}** dimuat ({ds['n_cities']} titik"
         f"Optimal TSPLIB: **{ds['known_opt']:.0f}**). "
         "Pilih titik **Depot** lewat sidebar atau **klik langsung salah satu titik pada peta**, lalu tekan **Jalankan Optimasi**."
     )

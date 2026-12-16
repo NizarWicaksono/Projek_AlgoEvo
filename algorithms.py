@@ -13,7 +13,7 @@ from tsplib_utils import (
 
 DEFAULT_GA_CONFIG = {
     "pop_size": 100,
-    "max_gen_single": 300,
+    "max_gen_single": 1000,
     "max_gen_hybrid": 150,
     "pc": 0.80,
     "pm": 0.05,
